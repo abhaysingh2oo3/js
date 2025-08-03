@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standard Chartered - From here, possibilities are everywhere</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --sc-blue: #0066cc;
+      --sc-green: #00b050;
+      --sc-dark: #1a1a1a;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .utility-bar {
+      background-color: #333;
+      color: white;
+      font-size: 0.875rem;
+      padding: 8px 0;
+    }
+
+    .utility-bar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      border-right: 1px solid #666;
+      padding-right: 10px;
+    }
+
+    .utility-bar a:last-child {
+      border-right: none;
+    }
+
+    .utility-bar a:hover {
+      color: var(--sc-blue);
+    }
+
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 15px 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .sc-logo {
+      color: var(--sc-blue);
+    }
+
+    .sc-logo .s-char {
+      color: var(--sc-green);
+    }
+
+    .navbar-nav .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      margin: 0 15px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--sc-blue) !important;
+    }
+
+    .search-icon {
+      color: var(--sc-blue);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: white;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(0,102,204,0.3)"/><circle cx="70" cy="30" r="3" fill="rgba(0,176,80,0.4)"/><circle cx="40" cy="60" r="2.5" fill="rgba(0,102,204,0.2)"/><circle cx="80" cy="70" r="2" fill="rgba(0,176,80,0.3)"/></svg>') repeat;
+      opacity: 0.6;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .hero-title .highlight {
+      color: var(--sc-blue);
+    }
+
+    .hero-title .green-dot {
+      color: var(--sc-green);
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 300;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .learn-btn {
+      background-color: var(--sc-blue);
+      color: white;
+      padding: 15px 35px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .learn-btn:hover {
+      background-color: #0052a3;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,102,204,0.3);
+    }
+
+    .stats-section {
+      background: #f8f9fa;
+      padding: 60px 20px;
+    }
+
+    .stats-section h2 {
+      text-align: center;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 50px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      font-size: 2rem;
+      color: var(--sc-blue);
+    }
+
+    .stat-box p {
+      font-size: 1rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar d-none d-md-block">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12 text-end">
+          <a href="#">Online banking</a>
+          <a href="#">Private banking online</a>
+          <a href="#">Straight2Bank</a>
+          <a href="#">Local sites</a>
+          <a href="#">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <div class="logo-container">
+          <div class="logo-icon">SC</div>
+          <span class="sc-logo">
+            standard<br>
+            <span class="s-char">c</span>hartered
+          </span>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto me-4">
+          <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Corporate</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Wealth</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Ventures</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Investors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Insights</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Media</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Careers</a></li>
+        </ul>
+        <i class="fas fa-search search-icon"></i>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-10 mx-auto text-center hero-content">
+          <h1 class="hero-title"><span class="highlight">►</span> From here, possibilities are<br> everywhere <span class="green-dot">●</span></h1>
+          <p class="hero-subtitle">We're here to connect your potential to possibilities in the world's most dynamic markets.</p>
+          <a href="#" class="learn-btn">Learn how <i class="fas fa-chevron-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <h2>Our Global Reach</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="stat-box">
+            <h3>60+</h3>
+            <p>Markets we operate in</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-box">
+            <h3>$800B+</h3>
+            <p>Annual transaction volume</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-box">
+            <h3>85K+</h3>
+            <p>Employees worldwide</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Animate nav links on hover
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('mouseenter', () => link.style.transform = 'translateY(-2px)');
+      link.addEventListener('mouseleave', () => link.style.transform = 'translateY(0)');
+    });
+  </script>
+</body>
+</html>

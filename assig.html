@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fibonacci Series</title>
+</head>
+<body>
+
+  <h2>Fibonacci Series Generator</h2>
+
+  <label>Enter number of terms:</label>
+  <input type="number" id="count">
+  <button onclick="generateFibonacci()">Generate</button>
+
+  <p id="output"></p>
+
+  <script>
+    function generateFibonacci() {
+      var n = document.getElementById("count").value;
+      var a = 0, b = 1, next;
+      var result = "";
+
+      for (var i = 0; i < n; i++) {
+        result += a + " ";
+        next = a + b;
+        a = b;
+        b = next;
+      }
+
+      document.getElementById("output").innerText = result;
+    }
+  </script>
+
+</body>
+</html>

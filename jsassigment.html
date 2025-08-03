@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Onboarding</title>
+  <style>
+    /* --- Basic Styling Setup --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eaeff5;
+      color: #333;
+      padding-bottom: 50px;
+    }
+
+    /* --- Container (Form & Table Wrapper) --- */
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-title {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 30px;
+      color: #1d3557;
+    }
+
+    /* --- Form Elements --- */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      background-color: #fdfdfd;
+      transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #457b9d;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(69, 123, 157, 0.1);
+    }
+
+    .error-border {
+      border-color: #e63946 !important;
+      background: #fff4f4 !important;
+    }
+
+    .error-message {
+      color: #e63946;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    /* --- Button Group --- */
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .submit-btn {
+      background-color: #1d3557;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #0f2542;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      color: #e63946;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 8px;
+      text-decoration: underline;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 12px;
+      border-radius: 5px;
+      margin-top: 20px;
+      border: 1px solid #c3e6cb;
+      display: none;
+    }
+
+    /* --- Table Styling --- */
+    .table-section {
+      margin-top: 50px;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    thead {
+      background-color: #f1f3f5;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 0;
+      font-style: italic;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- Form Container -->
+  <div class="container">
+    <div class="form-title">Add Customer Details</div>
+
+    <form id="customerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g. John Doe" autocomplete="off"/>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. john@example.com" autocomplete="off"/>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Mobile Number</label>
+        <input type="text" id="contact" placeholder="10-digit mobile no." autocomplete="off"/>
+      </div>
+
+      <div class="form-group">
+        <label for="accountType">Account Type</label>
+        <select id="accountType">
+          <option value="">Select account type</option>
+          <option value="savings">Savings</option>
+          <option value="current">Current</option>
+          <option value="fixed">Fixed Deposit</option>
+          <option value="recurring">Recurring Deposit</option>
+        </select>
+      </div>
+
+      <!-- Success Message (Hidden Initially) -->
+      <div class="success-message" id="successMessage">Customer added successfully!</div>
+
+      <div class="button-group">
+        <button type="button" class="reset-btn" onclick="resetForm()">Reset</button>
+        <button type="submit" class="submit-btn">Add Customer</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Customer Table -->
+  <div class="container table-section">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Account Type</th>
+        </tr>
+      </thead>
+      <tbody id="customerTable">
+        <tr class="empty-state">
+          <td colspan="4">No customers added yet. Start by filling the form above.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // --- Store customer objects in this array ---
+    let customers = [];
+
+    // --- Input validation functions ---
+    function validateName(name) {
+      return /^[A-Za-z\s]+$/.test(name.trim()) && name.trim().length > 0;
+    }
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    }
+
+    function validateContact(contact) {
+      return /^[789]\d{9}$/.test(contact.trim());
+    }
+
+    // --- Show error under the field ---
+    function showError(fieldId, message) {
+      const field = document.getElementById(fieldId);
+      const formGroup = field.parentElement;
+
+      field.classList.add('error-border');
+
+      // Remove old error if exists
+      const existingError = formGroup.querySelector('.error-message');
+      if (existingError) existingError.remove();
+
+      // Add new error
+      const error = document.createElement('div');
+      error.className = 'error-message';
+      error.textContent = message;
+      formGroup.appendChild(error);
+    }
+
+    // --- Clear specific field error ---
+    function clearError(fieldId) {
+      const field = document.getElementById(fieldId);
+      const formGroup = field.parentElement;
+      field.classList.remove('error-border');
+
+      const error = formGroup.querySelector('.error-message');
+      if (error) error.remove();
+    }
+
+    // --- Clear all errors before submitting ---
+    function clearAllErrors() {
+      ['name', 'email', 'contact', 'accountType'].forEach(clearError);
+    }
+
+    // --- Reset form manually ---
+    function resetForm() {
+      document.getElementById('customerForm').reset();
+      clearAllErrors();
+      document.getElementById('successMessage').style.display = 'none';
+    }
+
+    // --- Append customer to table dynamically ---
+    function addCustomerToTable(customer) {
+      const tableBody = document.getElementById('customerTable');
+
+      // Remove "no data" message if present
+      const emptyState = tableBody.querySelector('.empty-state');
+      if (emptyState) emptyState.remove();
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${customer.name}</td>
+        <td>${customer.email}</td>
+        <td>${customer.contact}</td>
+        <td>${customer.accountType}</td>
+      `;
+      tableBody.appendChild(row);
+    }
+
+    // --- Show temporary success message ---
+    function showSuccess() {
+      const msg = document.getElementById('successMessage');
+      msg.style.display = 'block';
+      setTimeout(() => {
+        msg.style.display = 'none';
+      }, 3000);
+    }
+
+    // --- Form submit handler ---
+    function handleSubmit(e) {
+      e.preventDefault(); // Prevent default form behavior
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const accountType = document.getElementById('accountType').value;
+
+      clearAllErrors(); // Reset all errors
+      let hasError = false;
+
+      // Validate fields
+      if (!validateName(name)) {
+        showError('name', 'Only alphabets allowed');
+        hasError = true;
+      }
+
+      if (!validateEmail(email)) {
+        showError('email', 'Enter a valid email');
+        hasError = true;
+      }
+
+      if (!validateContact(contact)) {
+        showError('contact', 'Enter a valid 10-digit number starting with 7/8/9');
+        hasError = true;
+      }
+
+      if (!accountType) {
+        showError('accountType', 'Select an account type');
+        hasError = true;
+      }
+
+      // Check duplicate email
+      if (!hasError && customers.some(c => c.email.toLowerCase() === email.toLowerCase())) {
+        showError('email', 'Email already exists');
+        hasError = true;
+      }
+
+      // Add to list and table if no errors
+      if (!hasError) {
+        const customer = { name, email, contact, accountType };
+        customers.push(customer);
+        addCustomerToTable(customer);
+        document.getElementById('customerForm').reset();
+        showSuccess();
+      }
+    }
+
+    // --- Initialize: Add sample data and setup event listeners ---
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('customerForm').addEventListener('submit', handleSubmit);
+
+         // Add sample data
+            const sampleCustomers = [
+                { name: 'A', email: 'a@gmail.com', contact: '8050008774', accountType: 'savings' },
+                { name: 'C', email: 'C@gmail.com', contact: '8050088777', accountType: 'Fixed Deposit' },
+                { name: 'v', email: 'v@gmail.com', contact: '8050088899', accountType: 'current' }
+            ];
+
+      // Remove empty state if needed
+      const emptyState = document.querySelector('.empty-state');
+      if (emptyState) emptyState.remove();
+
+      sampleCustomers.forEach(c => {
+        customers.push(c);
+        addCustomerToTable(c);
+      });
+    });
+  </script>
+
+</body>
+</html>
